@@ -1,0 +1,36 @@
+[package]
+name = "calendar-review"
+version = "0.1.0"
+license = "MIT"
+edition = "2024"
+description = "Calendars for agents: reads ICS feeds, expands recurring events, and answers free/busy"
+repository = "https://github.com/cosmicspork/calendar-review"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "calendar-review"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+chrono-tz = "0.10"
+clap = { version = "4", features = ["derive", "env"] }
+ed25519-dalek = "3"
+hex = "0.4"
+icalendar = { version = "0.17", default-features = false, features = ["parser"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
+rrule = "0.14"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "io-util", "signal"] }
+toml = "1.2"
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["process"] }
