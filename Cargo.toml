@@ -1,6 +1,6 @@
 [package]
 name = "calendar-review"
-version = "0.1.0"
+version = "0.2.0"
 license = "MIT"
 edition = "2024"
 description = "Calendars for agents: reads ICS feeds, expands recurring events, and answers free/busy"

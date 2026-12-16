@@ -1,5 +1,5 @@
 name = "calendar-review"
-version = "0.1.0"
+version = "0.2.0"
 contract = 1
 exec = ["bin/calendar-review", "serve"]
 # No egress listed: the feeds are whatever URLs the channel's credentials
