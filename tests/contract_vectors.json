@@ -1,0 +1,419 @@
+{
+  "instance": "95f088ddde2cf8ca34d5ebe5559a7e9149875c8eb0a026280786f9a6ed55d351",
+  "label": "tracon/v1/plugin-call",
+  "note": "Caller-context wire format v1 (provisional; shared by jira-review, sql-review, mail-review, calendar-review and Tracon's plugin host). seed is the raw ed25519 secret key, used as SigningKey::from_bytes(seed): it is NOT a Tracon Identity seed, which derives its key through HKDF. signing_bytes = ASCII label || u32 big-endian length || canonical JSON of the context without signature (keys sorted by byte order, no whitespace, serde_json escaping, integers only). Each refused case is checked with a fresh nonce cache at now_ms, except the one marked after: valid, which follows the valid context in the same cache.",
+  "now_ms": 1794900000000,
+  "plugin_token": "calendar-review-test-plugin-token",
+  "public_key": "79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664",
+  "refused": [
+    {
+      "call": {
+        "arguments": {
+          "end": "2026-12-21",
+          "feed": "work",
+          "start": "2026-12-14"
+        },
+        "tool": "events"
+      },
+      "check": 1,
+      "context": {
+        "approval_id": null,
+        "arguments_sha256": "f517c50a5fe39f1d4e83e906e142dc5584b3e302e19608734b8eca7e7bbe7973",
+        "caller": {
+          "harness": "claude",
+          "kind": "agent",
+          "session": "01a1e94c-d876-7750-b2c0-2aa620c31655"
+        },
+        "channel": "personal",
+        "credentials": {
+          "calendar-work": {
+            "TOKEN": "not-a-real-token",
+            "URL": "https://calendar.example/feeds/not-a-real-feed.ics"
+          }
+        },
+        "expires_ms": 1794900029000,
+        "instance": "95f088ddde2cf8ca34d5ebe5559a7e9149875c8eb0a026280786f9a6ed55d351",
+        "issued_ms": 1794899999000,
+        "nonce": "0000000000000000000000005eed0001",
+        "plugin": "calendar-review",
+        "signature": "abf76d3bb9ba9101f6fb6efb2e9d5789ee72e13a284da6da293dc22e41282ce7507e0fb00ba1ed2c6843eb283a5c902c574d99bbc8877b21547bf5d898d9f203",
+        "tool": "events",
+        "v": 2
+      },
+      "expect": "refused",
+      "name": "wrong v"
+    },
+    {
+      "call": {
+        "arguments": {
+          "end": "2026-12-21",
+          "feed": "work",
+          "start": "2026-12-14"
+        },
+        "tool": "events"
+      },
+      "check": 1,
+      "context": {
+        "approval_id": null,
+        "arguments_sha256": "f517c50a5fe39f1d4e83e906e142dc5584b3e302e19608734b8eca7e7bbe7973",
+        "caller": {
+          "harness": "claude",
+          "kind": "agent",
+          "session": "01a1e94c-d876-7750-b2c0-2aa620c31655"
+        },
+        "channel": "personal",
+        "credentials": {
+          "calendar-work": {
+            "TOKEN": "not-a-real-token",
+            "URL": "https://calendar.example/feeds/not-a-real-feed.ics"
+          }
+        },
+        "expires_ms": 1794900029000,
+        "instance": "95f088ddde2cf8ca34d5ebe5559a7e9149875c8eb0a026280786f9a6ed55d351",
+        "issued_ms": 1794899999000,
+        "nonce": "0000000000000000000000005eed0002",
+        "plugin": "jira-review",
+        "signature": "039762105336bcd327ce9eaccf836de6465b399baac6477e44f7f4f7d56333b866b862748e839873f879ff616109076e6d549625255c22f0116f5be372f6db0f",
+        "tool": "events",
+        "v": 1
+      },
+      "expect": "refused",
+      "name": "wrong plugin"
+    },
+    {
+      "call": {
+        "arguments": {
+          "end": "2026-12-21",
+          "feed": "work",
+          "start": "2026-12-14"
+        },
+        "tool": "events"
+      },
+      "check": 2,
+      "context": {
+        "approval_id": null,
+        "arguments_sha256": "f517c50a5fe39f1d4e83e906e142dc5584b3e302e19608734b8eca7e7bbe7973",
+        "caller": {
+          "harness": "claude",
+          "kind": "agent",
+          "session": "01a1e94c-d876-7750-b2c0-2aa620c31655"
+        },
+        "channel": "personal",
+        "credentials": {
+          "calendar-work": {
+            "TOKEN": "not-a-real-token",
+            "URL": "https://calendar.example/feeds/not-a-real-feed.ics"
+          }
+        },
+        "expires_ms": 1794900029000,
+        "instance": "9e78bcb94091b75109fd6773524fc8d6a4f8a6dfb3dae39a9c26c5001879bcf3",
+        "issued_ms": 1794899999000,
+        "nonce": "0000000000000000000000005eed0003",
+        "plugin": "calendar-review",
+        "signature": "fa23746055c5f6695eb2f7ac041b8dea19348f11fceefc551e8f2eed2c581231b330a11cc19f59a093b0379580be75083d360e0f48ae2486f812a806bba33d06",
+        "tool": "events",
+        "v": 1
+      },
+      "expect": "refused",
+      "name": "wrong instance"
+    },
+    {
+      "call": {
+        "arguments": {
+          "end": "2026-12-21",
+          "feed": "work",
+          "start": "2026-12-14"
+        },
+        "tool": "events"
+      },
+      "check": 3,
+      "context": {
+        "approval_id": null,
+        "arguments_sha256": "f517c50a5fe39f1d4e83e906e142dc5584b3e302e19608734b8eca7e7bbe7973",
+        "caller": {
+          "harness": "claude",
+          "kind": "agent",
+          "session": "01a1e94c-d876-7750-b2c0-2aa620c31655"
+        },
+        "channel": "personal",
+        "credentials": {
+          "calendar-work": {
+            "TOKEN": "not-a-real-token",
+            "URL": "https://calendar.example/feeds/not-a-real-feed.ics"
+          }
+        },
+        "expires_ms": 1794900029000,
+        "instance": "95f088ddde2cf8ca34d5ebe5559a7e9149875c8eb0a026280786f9a6ed55d351",
+        "issued_ms": 1794899999000,
+        "nonce": "0000000000000000000000005eed0004",
+        "plugin": "calendar-review",
+        "signature": "fe162e2724df72bbcaaf6f99d91c1023906b06cb9f87d1fb6133516c41ed2d2ce62d352cd24e58d923f3b62e11003a01371861117a01a3f891e4baad0bb0480c",
+        "tool": "freebusy",
+        "v": 1
+      },
+      "expect": "refused",
+      "name": "wrong tool"
+    },
+    {
+      "call": {
+        "arguments": {
+          "end": "2026-12-28",
+          "feed": "work",
+          "start": "2026-12-14"
+        },
+        "tool": "events"
+      },
+      "check": 3,
+      "context": {
+        "approval_id": null,
+        "arguments_sha256": "f517c50a5fe39f1d4e83e906e142dc5584b3e302e19608734b8eca7e7bbe7973",
+        "caller": {
+          "harness": "claude",
+          "kind": "agent",
+          "session": "01a1e94c-d876-7750-b2c0-2aa620c31655"
+        },
+        "channel": "personal",
+        "credentials": {
+          "calendar-work": {
+            "TOKEN": "not-a-real-token",
+            "URL": "https://calendar.example/feeds/not-a-real-feed.ics"
+          }
+        },
+        "expires_ms": 1794900029000,
+        "instance": "95f088ddde2cf8ca34d5ebe5559a7e9149875c8eb0a026280786f9a6ed55d351",
+        "issued_ms": 1794899999000,
+        "nonce": "0000000000000000000000005eed0005",
+        "plugin": "calendar-review",
+        "signature": "35c73b21a6ebeff7e84d20941d8ead07197bf4f82bae5f46f37000e18735c9ba67f4b547b9ac7911c6787113634681ca814de83ffbfcd2bcbf5599a63f4aeb06",
+        "tool": "events",
+        "v": 1
+      },
+      "expect": "refused",
+      "name": "wrong arguments hash"
+    },
+    {
+      "call": {
+        "arguments": {
+          "end": "2026-12-21",
+          "feed": "work",
+          "start": "2026-12-14"
+        },
+        "tool": "events"
+      },
+      "check": 4,
+      "context": {
+        "approval_id": null,
+        "arguments_sha256": "f517c50a5fe39f1d4e83e906e142dc5584b3e302e19608734b8eca7e7bbe7973",
+        "caller": {
+          "harness": "claude",
+          "kind": "agent",
+          "session": "01a1e94c-d876-7750-b2c0-2aa620c31655"
+        },
+        "channel": "personal",
+        "credentials": {
+          "calendar-work": {
+            "TOKEN": "not-a-real-token",
+            "URL": "https://calendar.example/feeds/not-a-real-feed.ics"
+          }
+        },
+        "expires_ms": 1794900029000,
+        "instance": "95f088ddde2cf8ca34d5ebe5559a7e9149875c8eb0a026280786f9a6ed55d351",
+        "issued_ms": 1794899999000,
+        "nonce": "0000000000000000000000005eed0006",
+        "plugin": "calendar-review",
+        "signature": "0e7ff53820edf40dbe2d0f496407a87298a478671eb62d5436045cef744bbce6f706d71cbe30a7fc291785d03de9903cc2aaf7dc67821d5f428abfc322b4f507",
+        "tool": "events",
+        "v": 1
+      },
+      "expect": "refused",
+      "name": "bad signature"
+    },
+    {
+      "call": {
+        "arguments": {
+          "end": "2026-12-21",
+          "feed": "work",
+          "start": "2026-12-14"
+        },
+        "tool": "events"
+      },
+      "check": 5,
+      "context": {
+        "approval_id": null,
+        "arguments_sha256": "f517c50a5fe39f1d4e83e906e142dc5584b3e302e19608734b8eca7e7bbe7973",
+        "caller": {
+          "harness": "claude",
+          "kind": "agent",
+          "session": "01a1e94c-d876-7750-b2c0-2aa620c31655"
+        },
+        "channel": "personal",
+        "credentials": {
+          "calendar-work": {
+            "TOKEN": "not-a-real-token",
+            "URL": "https://calendar.example/feeds/not-a-real-feed.ics"
+          }
+        },
+        "expires_ms": 1794899990000,
+        "instance": "95f088ddde2cf8ca34d5ebe5559a7e9149875c8eb0a026280786f9a6ed55d351",
+        "issued_ms": 1794899930000,
+        "nonce": "0000000000000000000000005eed0007",
+        "plugin": "calendar-review",
+        "signature": "3109339a81c6af4e5470106d6a6d80e9cbfd502d4c982fa1995b4dad4aa0ad12a4c752cb7b2e6c57fc14050fa52f07506b18e9d8b37a7713127936f9afe05206",
+        "tool": "events",
+        "v": 1
+      },
+      "expect": "refused",
+      "name": "expired"
+    },
+    {
+      "call": {
+        "arguments": {
+          "end": "2026-12-21",
+          "feed": "work",
+          "start": "2026-12-14"
+        },
+        "tool": "events"
+      },
+      "check": 5,
+      "context": {
+        "approval_id": null,
+        "arguments_sha256": "f517c50a5fe39f1d4e83e906e142dc5584b3e302e19608734b8eca7e7bbe7973",
+        "caller": {
+          "harness": "claude",
+          "kind": "agent",
+          "session": "01a1e94c-d876-7750-b2c0-2aa620c31655"
+        },
+        "channel": "personal",
+        "credentials": {
+          "calendar-work": {
+            "TOKEN": "not-a-real-token",
+            "URL": "https://calendar.example/feeds/not-a-real-feed.ics"
+          }
+        },
+        "expires_ms": 1794900040000,
+        "instance": "95f088ddde2cf8ca34d5ebe5559a7e9149875c8eb0a026280786f9a6ed55d351",
+        "issued_ms": 1794900010000,
+        "nonce": "0000000000000000000000005eed0008",
+        "plugin": "calendar-review",
+        "signature": "6d97a45aa7cba94ff9efdeac25d55a2f9109105033397e7a27b0c9bb2b64645a0c0da4892f19e424789b3caf6b6ad63f5a6db496a5a88b16c029f9e2171a2103",
+        "tool": "events",
+        "v": 1
+      },
+      "expect": "refused",
+      "name": "issued too far ahead"
+    },
+    {
+      "call": {
+        "arguments": {
+          "end": "2026-12-21",
+          "feed": "work",
+          "start": "2026-12-14"
+        },
+        "tool": "events"
+      },
+      "check": 5,
+      "context": {
+        "approval_id": null,
+        "arguments_sha256": "f517c50a5fe39f1d4e83e906e142dc5584b3e302e19608734b8eca7e7bbe7973",
+        "caller": {
+          "harness": "claude",
+          "kind": "agent",
+          "session": "01a1e94c-d876-7750-b2c0-2aa620c31655"
+        },
+        "channel": "personal",
+        "credentials": {
+          "calendar-work": {
+            "TOKEN": "not-a-real-token",
+            "URL": "https://calendar.example/feeds/not-a-real-feed.ics"
+          }
+        },
+        "expires_ms": 1794900060000,
+        "instance": "95f088ddde2cf8ca34d5ebe5559a7e9149875c8eb0a026280786f9a6ed55d351",
+        "issued_ms": 1794899999000,
+        "nonce": "0000000000000000000000005eed0009",
+        "plugin": "calendar-review",
+        "signature": "87c514a853d26b06fce559e3dad64b4971303bdbd2bcd81c6d3b73ce6d131b0ad09ac1eeb6b2fcb0f291acd4675ef069c8048383b4ca35196e501ebe33c9a805",
+        "tool": "events",
+        "v": 1
+      },
+      "expect": "refused",
+      "name": "window over 60 s"
+    },
+    {
+      "after": "valid",
+      "call": {
+        "arguments": {
+          "end": "2026-12-21",
+          "feed": "work",
+          "start": "2026-12-14"
+        },
+        "tool": "events"
+      },
+      "check": 6,
+      "context": {
+        "approval_id": null,
+        "arguments_sha256": "f517c50a5fe39f1d4e83e906e142dc5584b3e302e19608734b8eca7e7bbe7973",
+        "caller": {
+          "harness": "claude",
+          "kind": "agent",
+          "session": "01a1e94c-d876-7750-b2c0-2aa620c31655"
+        },
+        "channel": "personal",
+        "credentials": {
+          "calendar-work": {
+            "TOKEN": "not-a-real-token",
+            "URL": "https://calendar.example/feeds/not-a-real-feed.ics"
+          }
+        },
+        "expires_ms": 1794900029000,
+        "instance": "95f088ddde2cf8ca34d5ebe5559a7e9149875c8eb0a026280786f9a6ed55d351",
+        "issued_ms": 1794899999000,
+        "nonce": "0000000000000000000000005eed0000",
+        "plugin": "calendar-review",
+        "signature": "bbc75deabb30457ca40fce5e31500b581ce1d63697344b1a457137da1732579cc3158122471bff14eee23581e2e4634cb4fd20ebb0013ae7d3fa903c8c21ef0b",
+        "tool": "events",
+        "v": 1
+      },
+      "expect": "refused",
+      "name": "replayed nonce"
+    }
+  ],
+  "seed": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+  "valid": {
+    "arguments_canonical": "{\"end\":\"2026-12-21\",\"feed\":\"work\",\"start\":\"2026-12-14\"}",
+    "call": {
+      "arguments": {
+        "end": "2026-12-21",
+        "feed": "work",
+        "start": "2026-12-14"
+      },
+      "tool": "events"
+    },
+    "context": {
+      "approval_id": null,
+      "arguments_sha256": "f517c50a5fe39f1d4e83e906e142dc5584b3e302e19608734b8eca7e7bbe7973",
+      "caller": {
+        "harness": "claude",
+        "kind": "agent",
+        "session": "01a1e94c-d876-7750-b2c0-2aa620c31655"
+      },
+      "channel": "personal",
+      "credentials": {
+        "calendar-work": {
+          "TOKEN": "not-a-real-token",
+          "URL": "https://calendar.example/feeds/not-a-real-feed.ics"
+        }
+      },
+      "expires_ms": 1794900029000,
+      "instance": "95f088ddde2cf8ca34d5ebe5559a7e9149875c8eb0a026280786f9a6ed55d351",
+      "issued_ms": 1794899999000,
+      "nonce": "0000000000000000000000005eed0000",
+      "plugin": "calendar-review",
+      "signature": "bbc75deabb30457ca40fce5e31500b581ce1d63697344b1a457137da1732579cc3158122471bff14eee23581e2e4634cb4fd20ebb0013ae7d3fa903c8c21ef0b",
+      "tool": "events",
+      "v": 1
+    },
+    "signature": "bbc75deabb30457ca40fce5e31500b581ce1d63697344b1a457137da1732579cc3158122471bff14eee23581e2e4634cb4fd20ebb0013ae7d3fa903c8c21ef0b",
+    "signing_bytes_hex": "747261636f6e2f76312f706c7567696e2d63616c6c000002347b22617070726f76616c5f6964223a6e756c6c2c22617267756d656e74735f736861323536223a2266353137633530613566653339663164346538336539303665313432646335353834623365333032653139363038373334623865636137653762626537393733222c2263616c6c6572223a7b226861726e657373223a22636c61756465222c226b696e64223a226167656e74222c2273657373696f6e223a2230316131653934632d643837362d373735302d623263302d326161363230633331363535227d2c226368616e6e656c223a22706572736f6e616c222c2263726564656e7469616c73223a7b2263616c656e6461722d776f726b223a7b22544f4b454e223a226e6f742d612d7265616c2d746f6b656e222c2255524c223a2268747470733a2f2f63616c656e6461722e6578616d706c652f66656564732f6e6f742d612d7265616c2d666565642e696373227d7d2c22657870697265735f6d73223a313739343930303032393030302c22696e7374616e6365223a2239356630383864646465326366386361333464356562653535353961376539313439383735633865623061303236323830373836663961366564353564333531222c226973737565645f6d73223a313739343839393939393030302c226e6f6e6365223a223030303030303030303030303030303030303030303030303565656430303030222c22706c7567696e223a2263616c656e6461722d726576696577222c22746f6f6c223a226576656e7473222c2276223a317d"
+  }
+}
